@@ -130,6 +130,46 @@
       gap: 1rem;
       flex-wrap: wrap; /* wraps on very small screens */
     }
+
+    /* ---- Project card flip (scoped to #projects) ---- */
+    #projects .card { perspective: 1000px; cursor: pointer; position: relative; }
+    #projects .card-inner {
+      position: relative;
+      transition: transform 0.6s ease;
+      transform-style: preserve-3d;
+      min-height: 280px; /* ensure enough height for back content */
+    }
+    #projects .card.is-flipped .card-inner { transform: rotateY(180deg); }
+
+    #projects .card .face {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    #projects .card .front img { width: 100%; height:170px; object-fit: cover; }
+    #projects .card .front .pad,
+    #projects .card .back .pad { padding: 1rem; }
+
+    #projects .card .back {
+      position: absolute; inset: 0;
+      background: var(--card);
+      border: 1px solid var(--ring);
+      border-radius: 1rem;
+      transform: rotateY(180deg);
+      justify-content: space-between;
+    }
+
+    #projects .card .actions {
+      display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .75rem;
+    }
+
+    #projects .card:focus { outline: 2px solid var(--primary); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      #projects .card-inner { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -201,7 +241,6 @@
   </div>
 </section>
 
-
   <!-- PROJECTS -->
   <section id="projects">
     <div class="container">
@@ -210,39 +249,162 @@
 
       <div class="grid cols-3">
 
-        <article class="card reveal" data-delay style="--d:420ms">
-          <img src="Grad_scheme_notifier.png" alt="Malware Analysis Framework">
-          <div class="pad">
-            <h3 class="mb-1">Graduate Scheme Notifier <span class="chip">In Progress • 2025</span></h3>
-            <p class="mb-2">Sending a notification on whenever a graduate scheme comes up regarding your background</p>
-            <p class="muted" style="text-align:left">Tools: Python</p>
+        <!-- Project 1 -->
+        <article class="card reveal" data-delay style="--d:420ms" tabindex="0" role="button" aria-label="Flip project card for details">
+          <div class="card-inner">
+            <!-- FRONT -->
+            <div class="face front">
+              <img src="Grad_scheme_notifier.png" alt="Graduate Scheme Notifier">
+              <div class="pad">
+                <h3 class="mb-1">Graduate Scheme Notifier <span class="chip">In Progress • 2025</span></h3>
+                <p class="mb-2"></p>
+                <p class="muted" style="text-align:left">Tools: HTML, CSS, JavaScript, PHP</p>
+              </div>
+            </div>
+            <!-- BACK -->
+            <div class="face back">
+              <div class="pad">
+                <h3 class="mb-1">Graduate Scheme Notifier</h3>
+                <p class="muted">Grad Scheme Notifier is a lightweight web platform that helps UK graduates find and apply for roles across multiple sources in one place. Built with HTML, CSS, JavaScript, and PHP (SQLite via PDO), it aggregates job posts from several sites (mocked in the MVP), deduplicates overlaps, and lets users quickly generate a tailored cover letter and cold email for any listing.</p>
+                <div class="actions">
+                  <a class="btn btn-primary" href="" target="_blank" rel="noreferrer">
+                    Link Not Available
+                  </a>
+                  <button class="btn btn-outline" type="button" data-card-back style="border-color:#fff;color:#fff">Back</button>
+                </div>
+              </div>
+            </div>
           </div>
         </article>
 
-        <article class="card reveal" data-delay style="--d:120ms">
-          <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&q=80" alt="Network Traffic Analysis">
-          <div class="pad">
-            <h3 class="mb-1"><strong>Research: </strong>Network Traffic Analysis <span class="chip">Completed • 2025</span></h3>
-            <p class="mb-2">ML-based traffic classification and anomaly detection.</p>
-            <p class="muted" style="text-align:left">Tools: Python, Random Forest, Isolation Forest, XGBoost • App-level identification, Anomaly Detection, IDS integration.</p>
+        <!-- Project 2 -->
+        <article class="card reveal" data-delay style="--d:120ms" tabindex="0" role="button" aria-label="Flip project card for details">
+          <div class="card-inner">
+            <!-- FRONT -->
+            <div class="face front">
+              <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&q=80" alt="Network Traffic Analysis">
+              <div class="pad">
+                <h3 class="mb-1"><strong>Research: </strong>Network Traffic Analysis <span class="chip">Completed • 2025</span></h3>
+                <p class="mb-2">ML-based traffic classification and anomaly detection.</p>
+                <p class="muted" style="text-align:left">Tools: Python, Random Forest, Isolation Forest, XGBoost • App-level identification, Anomaly Detection, IDS integration.</p>
+              </div>
+            </div>
+            <!-- BACK -->
+            <div class="face back">
+              <div class="pad">
+                <h3 class="mb-1">Network Traffic Analysis (Research)</h3>
+                <p class="muted">
+                  This thesis presents a two-stage machine learning pipeline for network traffic analysis. The first stage performs application identification using the UniCauca dataset, classifying flows into applications with Random Forest and XGBoost achieving strong results. The second stage focuses on anomaly detection using CICIDS2017, distinguishing between benign and malicious traffic while incorporating Stage 1 predictions for added context. By relying on flow-based statistical features rather than deep packet inspection, the approach preserves privacy and remains effective on encrypted traffic. Cross-validation, group-aware splits, and strict preprocessing ensure reliable results without data leakage. Experimental evaluations show high accuracy, reduced false positives, and improved interpretability, making the system closer to real-world deployment.
+                </p>
+                <div class="actions">
+                  <a class="btn btn-primary" href="" target="_blank" rel="noreferrer">
+                    Coming Soon
+                  </a>
+                  <button class="btn btn-outline" type="button" data-card-back style="border-color:#fff;color:#fff">Back</button>
+                </div>
+              </div>
+            </div>
           </div>
         </article>
 
-        <article class="card reveal" data-delay style="--d:220ms">
-          <img src="https://images.unsplash.com/photo-1592210454359-9043f067919b?w=1200&q=80" alt="Weather Web App">
-          <div class="pad">
-            <h3 class="mb-1">Weather Web App <span class="chip">Completed • 2024</span></h3>
-            <p class="mb-2">Real-time weather via open API; responsive UI and city search.</p>
-            <p class="muted" style="text-align:left">Tools: HTML, CSS, JavaScript, Weather API.</p>
+        <!-- Project 3 -->
+        <article class="card reveal" data-delay style="--d:220ms" tabindex="0" role="button" aria-label="Flip project card for details">
+          <div class="card-inner">
+            <!-- FRONT -->
+            <div class="face front">
+              <img src="https://images.unsplash.com/photo-1592210454359-9043f067919b?w=1200&q=80" alt="Weather Web App">
+              <div class="pad">
+                <h3 class="mb-1">Weather Web App <span class="chip">Completed • 2024</span></h3>
+                <p class="mb-2"></p>
+                <p class="muted" style="text-align:left">Tools: HTML, CSS, JavaScript, Weather API.</p>
+              </div>
+            </div>
+            <!-- BACK -->
+            <div class="face back">
+              <div class="pad">
+                <h3 class="mb-1">Weather Web App</h3>
+                <p class="muted">
+                  Client-side app fetching current conditions + forecast with debounced city search and responsive design.
+                </p>
+                <div class="actions">
+                  <a class="btn btn-primary" href="https://github.com/MrInvincible107/Weather-Web-Application" target="_blank" rel="noreferrer">
+                    View on GitHub
+                  </a>
+                  <a class="btn btn-outline" href="https://mrinvincible107.github.io/Weather-Web-Application/" target="_blank" rel="noreferrer" data-card-back style="border-color:#fff;color:#fff">
+                    View website
+                  </a>
+                  <button class="btn btn-outline" type="button" data-card-back style="border-color:#fff;color:#fff">Back</button>
+                </div>
+              </div>
+            </div>
           </div>
         </article>
 
-        <article class="card reveal" data-delay style="--d:320ms">
-          <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=1200&q=80" alt="Image Encryption">
-          <div class="pad">
-            <h3 class="mb-1">Image Encryption/Decryption <span class="chip">Completed • 2023</span></h3>
-            <p class="mb-2">GUI app implementing Caesar cipher.</p>
-            <p class="muted" style="text-align:left">Tools: Python, Tkinter.</p>
+        <!-- Project 4 -->
+        <article class="card reveal" data-delay style="--d:320ms" tabindex="0" role="button" aria-label="Flip project card for details">
+          <div class="card-inner">
+            <!-- FRONT -->
+            <div class="face front">
+              <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=1200&q=80" alt="Image Encryption">
+              <div class="pad">
+                <h3 class="mb-1">Image Encryption/Decryption <span class="chip">Completed • 2023</span></h3>
+                <p class="mb-2"></p>
+                <p class="muted" style="text-align:left">Tools: Python, Tkinter.</p>
+              </div>
+            </div>
+            <!-- BACK -->
+            <div class="face back">
+              <div class="pad">
+                <h3 class="mb-1">Image Encryption/Decryption</h3>
+                <p class="muted">
+                  his project is a Python-based encryption tool that allows users to securely encrypt and decrypt images (or any files) using AES-GCM with PBKDF2 key derivation. The password is never stored.
+                  Each encrypted file contains:
+                    <ul>
+                      <li>SALT: ensures unique keys per file</li>
+                      <li>NONCE: prevents AES-GCM reuse issues</li>
+                      <li>TAG: ensures integrity/authentication</li>
+                </p>
+                <div class="actions">
+                  <a class="btn btn-primary" href="https://github.com/MrInvincible107/Image-Encrypter-Decrypter" target="_blank" rel="noreferrer">
+                    View on GitHub
+                  </a>
+                  <button class="btn btn-outline" type="button" data-card-back style="border-color:#fff;color:#fff">Back</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <!-- Project 5 -->
+        <article class="card reveal" data-delay style="--d:520ms" tabindex="0" role="button" aria-label="Flip project card for details">
+          <div class="card-inner">
+            <!-- FRONT -->
+            <div class="face front">
+              <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=1200&q=80" alt="Web Automation using Selenium and Python">
+              <div class="pad">
+                <h3 class="mb-1">Web Automation using Selenium & Python <span class="chip">Completed • 2023</span></h3>
+                <p class="mb-2"></p>
+                <p class="muted" style="text-align:left">Tools: Python, Selenium</p>
+              </div>
+            </div>
+            <!-- BACK -->
+            <div class="face back">
+              <div class="pad">
+                <h3 class="mb-1">Web Automation using Selenium & Python</h3>
+                <p class="muted">
+                  Automates Netflix sign-in, profile selection, navigation to TV Shows, and site-wide search using Selenium + Python.
+                  Uses resilient locators, explicit waits, and fallback selectors to handle dynamic UI and regional cookie banners.
+                  Includes guarded flows (success/failed login detection) and keyboard input for credentials and queries.
+                  Implements smart waits over hard sleeps to reduce flakiness; supports headless runs with minor tweaks.
+                  Great template for extending to watchlist actions, screenshots, or data capture of search results.
+                </p>
+                <div class="actions">
+                  <a class="btn btn-primary" href="https://github.com/MrInvincible107/Web-Automation-using-Selenium-and-Python" target="_blank" rel="noreferrer">
+                    View on GitHub
+                  </a>
+                  <button class="btn btn-outline" type="button" data-card-back style="border-color:#fff;color:#fff">Back</button>
+                </div>
+              </div>
+            </div>
           </div>
         </article>
 
@@ -538,35 +700,60 @@ You can reply to me at: ${fromEmail}`;
       const url  = `https://wa.me/447818953061?text=${encodeURIComponent(text)}`;
       window.open(url, '_blank');
     }
-  function downloadCV(e){
-    const link = e.currentTarget;
-    const url = link.getAttribute('href');
-    if (!url) return;
 
-    // If same-origin, let the browser handle it (download attribute works)
-    try {
-      const u = new URL(url, location.href);
-      if (u.host === location.host) return; // no preventDefault -> native download
-    } catch (_) { /* ignore */ }
+    function downloadCV(e){
+      const link = e.currentTarget;
+      const url = link.getAttribute('href');
+      if (!url) return;
 
-    // Cross-origin fallback: fetch blob and trigger download
-    e.preventDefault();
-    fetch(url)
-      .then(r => r.blob())
-      .then(blob => {
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = link.getAttribute('download') || 'Saksham_Budhiraja_CV.pdf';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(a.href);
-      })
-      .catch(() => {
-        // Last resort: open in new tab
-        window.open(url, '_blank');
+      // If same-origin, let the browser handle it (download attribute works)
+      try {
+        const u = new URL(url, location.href);
+        if (u.host === location.host) return; // no preventDefault -> native download
+      } catch (_) { /* ignore */ }
+
+      // Cross-origin fallback: fetch blob and trigger download
+      e.preventDefault();
+      fetch(url)
+        .then(r => r.blob())
+        .then(blob => {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = link.getAttribute('download') || 'Saksham_Budhiraja_CV.pdf';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(a.href);
+        })
+        .catch(() => {
+          // Last resort: open in new tab
+          window.open(url, '_blank');
+        });
+    }
+
+    // ---- Flip interaction for project cards ----
+    (function enableProjectFlips(){
+      document.querySelectorAll('#projects .card').forEach(card => {
+        const toggle = () => card.classList.toggle('is-flipped');
+        // Click flips unless clicking a link/button on the back
+        card.addEventListener('click', e => {
+          if (e.target.closest('a, button')) return;
+          toggle();
+        });
+        // Keyboard support
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+        });
       });
-  }
+
+      // Back button handler
+      document.addEventListener('click', e => {
+        const backBtn = e.target.closest('[data-card-back]');
+        if (!backBtn) return;
+        const card = backBtn.closest('.card');
+        card?.classList.remove('is-flipped');
+      });
+    })();
   </script>
 </body>
 </html>
